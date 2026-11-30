@@ -17,22 +17,34 @@ export function WordPractice({ script, mode }: { script: Character['script']; mo
   const [index, setIndex] = useState(0)
   const prompts: WordPrompt[] = wordBank[script]
   const prompt = prompts[index]
+  const isRecall = mode === 'recall'
+
+  function moveWord(offset: number) {
+    setIndex((current) => (current + offset + prompts.length) % prompts.length)
+  }
 
   return <section className="panel stack">
     <div className="controls between">
       <h2>{prompt.meaning}</h2>
       <span className="muted">Word {index + 1} of {prompts.length}</span>
     </div>
-    <p><strong>{prompt.romaji}</strong>{mode !== 'recall' && <> · <span lang="ja">{prompt.word}</span></>}</p>
-    {mode !== 'recall' && prompt.note && <p className="muted">{prompt.note}</p>}
-    <div className="controls"><Pronounce text={prompt.word} /></div>
-    <WordPads key={prompt.word + mode} word={prompt.word} mode={mode} />
-    <div className="controls between">
-      <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0}>Previous word</button>
-      <button type="button" onClick={() => setIndex((index + 1) % prompts.length)}>
-        {index === prompts.length - 1 ? 'First word' : 'Next word'}
-      </button>
+    <label className="field">Word
+      <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+        {prompts.map(({ word, romaji, meaning }, position) => (
+          <option key={word} value={position}>
+            {isRecall ? romaji : word + ' · ' + romaji} · {meaning}
+          </option>
+        ))}
+      </select>
+    </label>
+    <div className="controls">
+      <button type="button" onClick={() => moveWord(-1)}>Previous word</button>
+      <button type="button" onClick={() => moveWord(1)}>Next word</button>
+      <Pronounce text={prompt.word} />
     </div>
+    <p><strong>{prompt.romaji}</strong>{!isRecall && <> · <span lang="ja">{prompt.word}</span></>}</p>
+    {!isRecall && prompt.note && <p className="muted">{prompt.note}</p>}
+    <WordPads key={prompt.word + mode} word={prompt.word} mode={mode} />
   </section>
 }
 

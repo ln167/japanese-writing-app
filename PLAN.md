@@ -2,6 +2,8 @@
 
 ## Resume
 
+The local app now combines Learn and Write. Chrome verified direct kana and word selection, navigation in both directions, and Guided progress after reload.
+
 Write now includes 77 two- and three-kana prompts covering all 92 basic kana. All 20 lessons are selectable in Learn. Both changes passed hosted Chrome checks, including emulated mobile touch for word practice.
 
 The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted build passed Chrome checks for the learner flow, progress backup, offline reopen, and installability. Touch and pen checks used emulation. Physical mobile installation remains unverified.
@@ -33,3 +35,11 @@ The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted bui
 - [x] Add two- and three-kana terms that cover each script.
 - [x] Add word exercises to Write and verify practice on desktop and mobile layouts.
 - [x] Publish and verify word practice and the Learn dropdown on GitHub Pages.
+
+## Unified practice
+
+- [x] Combine kana and word exercises under Learn.
+- [x] Let learners select items directly and move in either direction.
+- [x] Verify that guided progress and recall still work in the local app.
+
+Keep Learn as the entry point. Keep Guided as the default for kana, and allow free navigation and separate Trace, Practice and Recall modes. Lesson and script lists help organize the available items.

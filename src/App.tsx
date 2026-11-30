@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { AudioRate } from './audio'
 import { StrokeToleranceContext } from './DrawingPad'
-import { Learn, Write } from './Learn'
+import { Learn } from './Learn'
 import { completedLessonIds } from './lessons'
 import { Review } from './Review'
 import Stories from './Stories'
@@ -9,7 +9,7 @@ import { exportState, importState, loadState, saveState, storageKey, type State 
 import { newCard, schedule, type Card, type ReviewType } from './srs'
 import { isStrokeTolerance } from './strokes'
 
-const screens = ['Learn', 'Write', 'Stories', 'Review'] as const
+const screens = ['Learn', 'Stories', 'Review'] as const
 type Screen = typeof screens[number]
 
 function addCards(state: State, id: string, types: ReviewType[]) {
@@ -105,7 +105,6 @@ export default function App() {
     Learn: <Learn progress={state.progress} onLearn={learn} onTrace={(id) => updateState((current) => ({
       ...current, progress: { ...current.progress, pendingRecall: id },
     }))} />,
-    Write: <Write />,
     Stories: <Stories completedChapters={state.progress.completedChapters} showRomaji={state.settings.showRomaji}
       showFurigana={state.settings.showFurigana}
       onAddVocabulary={(id) => updateState((current) => addCards(current, id, ['meaning', 'recall']))}
