@@ -2,6 +2,8 @@
 
 ## Resume
 
+Practice now uses side-by-side word pads, menu-based navigation and settings, and paged stories. Chrome verified no required scrolling on desktop, two phone portrait sizes and a short landscape size.
+
 The local app now combines Learn and Write. Chrome verified direct kana and word selection, navigation in both directions, and Guided progress after reload.
 
 Write now includes 77 two- and three-kana prompts covering all 92 basic kana. All 20 lessons are selectable in Learn. Both changes passed hosted Chrome checks, including emulated mobile touch for word practice.
@@ -43,3 +45,9 @@ The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted bui
 - [x] Verify that guided progress and recall still work in the local app.
 
 Keep Learn as the entry point. Keep Guided as the default for kana, and allow free navigation and separate Trace, Practice and Recall modes. Lesson and script lists help organize the available items.
+
+## No-scroll practice
+
+- [x] Put navigation, settings and practice setup behind Menu.
+- [x] Fit all word pads next to each other on phones.
+- [x] Present stories in pages. Verify Learn, Stories, Review and settings on short and wide screens.

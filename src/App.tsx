@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'r
 import { AudioRate } from './audio'
 import { StrokeToleranceContext } from './DrawingPad'
 import { Learn } from './Learn'
+import { MenuDialog } from './MenuDialog'
 import { completedLessonIds } from './lessons'
 import { Review } from './Review'
 import Stories from './Stories'
@@ -11,6 +12,7 @@ import { isStrokeTolerance } from './strokes'
 
 const screens = ['Learn', 'Stories', 'Review'] as const
 type Screen = typeof screens[number]
+type MenuPage = 'main' | 'practice' | 'story' | 'settings' | 'reading' | 'handwriting' | 'backup'
 
 function addCards(state: State, id: string, types: ReviewType[]) {
   const reviews = { ...state.reviews }
@@ -23,7 +25,12 @@ function addCards(state: State, id: string, types: ReviewType[]) {
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('Learn')
-  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [menu, setMenu] = useState<MenuPage | null>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  function closeMenu() {
+    setMenu(null)
+    requestAnimationFrame(() => menuButton.current?.focus())
+  }
   const [state, setState] = useState(() => loadState())
   const [storageAvailable, setStorageAvailable] = useState(true)
   const [cacheStatus, setCacheStatus] = useState('')
@@ -102,10 +109,10 @@ export default function App() {
   }
 
   const views: Record<Screen, ReactNode> = {
-    Learn: <Learn progress={state.progress} onLearn={learn} onTrace={(id) => updateState((current) => ({
+    Learn: <Learn optionsOpen={menu === 'practice'} onCloseOptions={closeMenu} progress={state.progress} onLearn={learn} onTrace={(id) => updateState((current) => ({
       ...current, progress: { ...current.progress, pendingRecall: id },
     }))} />,
-    Stories: <Stories completedChapters={state.progress.completedChapters} showRomaji={state.settings.showRomaji}
+    Stories: <Stories optionsOpen={menu === 'story'} onCloseOptions={closeMenu} completedChapters={state.progress.completedChapters} showRomaji={state.settings.showRomaji}
       showFurigana={state.settings.showFurigana}
       onAddVocabulary={(id) => updateState((current) => addCards(current, id, ['meaning', 'recall']))}
       onComplete={(id) => updateState((current) => ({
@@ -117,59 +124,66 @@ export default function App() {
   return <AudioRate.Provider value={state.settings.audioRate}>
     <header className="site-header">
       <div className="site-header-inner">
-        <button className="brand" onClick={() => { setScreen('Learn'); setSettingsOpen(false) }}>
+        <button className="brand" onClick={() => { setScreen('Learn') }}>
           <span className="brand-mark" lang="ja" aria-hidden="true">あ</span><span>Kana Trail</span>
         </button>
-        <button aria-expanded={settingsOpen} onClick={() => setSettingsOpen(!settingsOpen)}>{settingsOpen ? 'Close settings' : 'Settings'}</button>
+        <button ref={menuButton} type="button" aria-haspopup="dialog" aria-expanded={menu !== null} onClick={() => setMenu('main')}>
+          <span aria-hidden="true">☰</span> Menu
+        </button>
       </div>
     </header>
     <main className="shell">
-      {!storageAvailable && <p role="status" className="status">Browser storage is unavailable. Export your progress before closing this tab.</p>}
-      {settingsOpen ? <div className="stack">
-        <header className="section-heading"><h1>Settings</h1></header>
-        <section className="panel stack">
-          <h2>Reading and audio</h2>
-          <label className="check"><input type="checkbox" checked={state.settings.showRomaji} onChange={(event) => {
-            const showRomaji = event.target.checked
-            updateState((current) => ({ ...current, settings: { ...current.settings, showRomaji } }))
-          }} /> Show romaji in stories</label>
-          <label className="check"><input type="checkbox" checked={state.settings.showFurigana} onChange={(event) => {
-            const showFurigana = event.target.checked
-            updateState((current) => ({ ...current, settings: { ...current.settings, showFurigana } }))
-          }} /> Show furigana in stories</label>
-          <label className="field">Pronunciation speed
-            <select value={state.settings.audioRate} onChange={(event) => {
-              const audioRate = event.target.value === '1' ? 1 : 0.85
-              updateState((current) => ({ ...current, settings: { ...current.settings, audioRate } }))
-            }}><option value="0.85">Slow</option><option value="1">Normal</option></select>
-          </label>
-        </section>
-        <section className="panel stack">
-          <h2>Handwriting</h2>
-          <label className="field">Stroke tolerance
-            <select value={state.settings.strokeTolerance} onChange={(event) => {
-              const strokeTolerance = event.target.value
-              if (!isStrokeTolerance(strokeTolerance)) return
-              updateState((current) => ({ ...current, settings: { ...current.settings, strokeTolerance } }))
-            }}><option value="forgiving">Forgiving</option><option value="strict">Strict</option></select>
-          </label>
-        </section>
-        <section className="panel stack">
-          <h2>Your progress</h2>
-          <p>Progress stays in this browser. Keep a backup to move it to another device or restore it later.</p>
-          <div className="controls"><button onClick={() => exportState(state)}>Export JSON</button>
-            <label className="field">Restore from JSON<input type="file" accept=".json,application/json" onChange={restore} /></label></div>
-          <p role="status">{backupStatus}</p>
-          <p><a href="./kanjivg-license.txt">Stroke data credits</a></p>
-        </section>
-      </div> : <StrokeToleranceContext.Provider value={state.settings.strokeTolerance}>
+      {!storageAvailable && <p role="status" className="status">Storage unavailable. Export your progress before closing.</p>}
+      <StrokeToleranceContext.Provider value={state.settings.strokeTolerance}>
         <div key={imported}>{views[screen]}</div>
-      </StrokeToleranceContext.Provider>}
-      {cacheStatus && <p className="offline-status" role="status">{cacheStatus}</p>}
+      </StrokeToleranceContext.Provider>
     </main>
-    <nav className="site-nav" aria-label="Learning screens">
-      {screens.map((label) => <button key={label} aria-current={!settingsOpen && screen === label ? 'page' : undefined}
-        onClick={() => { setSettingsOpen(false); setScreen(label); window.scrollTo(0, 0) }}>{label}</button>)}
-    </nav>
+    {menu === 'main' && <MenuDialog title="Menu" onClose={closeMenu}>
+      <nav className="controls" aria-label="Learning screens">
+        {screens.map((label) => <button key={label} aria-current={screen === label ? 'page' : undefined}
+          onClick={() => { setScreen(label); closeMenu() }}>{label}</button>)}
+      </nav>
+      {screen === 'Learn' && <button onClick={() => setMenu('practice')}>Practice options</button>}
+      {screen === 'Stories' && <button onClick={() => setMenu('story')}>Story options</button>}
+      <button onClick={() => setMenu('settings')}>Settings</button>
+      {cacheStatus && <p className="muted" role="status">{cacheStatus}</p>}
+    </MenuDialog>}
+    {menu === 'settings' && <MenuDialog title="Settings" onClose={closeMenu} onBack={() => setMenu('main')}>
+      <button onClick={() => setMenu('reading')}>Reading and audio</button>
+      <button onClick={() => setMenu('handwriting')}>Handwriting</button>
+      <button onClick={() => setMenu('backup')}>Progress and backup</button>
+    </MenuDialog>}
+    {menu === 'reading' && <MenuDialog title="Reading and audio" onClose={closeMenu} onBack={() => setMenu('settings')}>
+      <label className="check"><input type="checkbox" checked={state.settings.showRomaji} onChange={(event) => {
+        const showRomaji = event.target.checked
+        updateState((current) => ({ ...current, settings: { ...current.settings, showRomaji } }))
+      }} /> Show romaji in stories</label>
+      <label className="check"><input type="checkbox" checked={state.settings.showFurigana} onChange={(event) => {
+        const showFurigana = event.target.checked
+        updateState((current) => ({ ...current, settings: { ...current.settings, showFurigana } }))
+      }} /> Show furigana in stories</label>
+      <label className="field">Pronunciation speed
+        <select value={state.settings.audioRate} onChange={(event) => {
+          const audioRate = event.target.value === '1' ? 1 : 0.85
+          updateState((current) => ({ ...current, settings: { ...current.settings, audioRate } }))
+        }}><option value="0.85">Slow</option><option value="1">Normal</option></select>
+      </label>
+    </MenuDialog>}
+    {menu === 'handwriting' && <MenuDialog title="Handwriting" onClose={closeMenu} onBack={() => setMenu('settings')}>
+      <label className="field">Stroke tolerance
+        <select value={state.settings.strokeTolerance} onChange={(event) => {
+          const strokeTolerance = event.target.value
+          if (!isStrokeTolerance(strokeTolerance)) return
+          updateState((current) => ({ ...current, settings: { ...current.settings, strokeTolerance } }))
+        }}><option value="forgiving">Forgiving</option><option value="strict">Strict</option></select>
+      </label>
+    </MenuDialog>}
+    {menu === 'backup' && <MenuDialog title="Progress and backup" onClose={closeMenu} onBack={() => setMenu('settings')}>
+      <p>Progress stays in this browser. Export a copy to keep or move it to another device.</p>
+      <button onClick={() => exportState(state)}>Export JSON</button>
+      <label className="field">Restore from JSON<input type="file" accept=".json,application/json" onChange={restore} /></label>
+      {backupStatus && <p role="status">{backupStatus}</p>}
+      <p><a href="./kanjivg-license.txt">Stroke data credits</a></p>
+    </MenuDialog>}
   </AudioRate.Provider>
 }

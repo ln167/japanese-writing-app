@@ -1,7 +1,7 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Pronounce } from './audio'
 import DrawingPad, { type WritingMode } from './DrawingPad'
-import { characters, type Character } from './kana'
+import { characters } from './kana'
 import wordBank from './wordPractice.json'
 
 type WordPrompt = {
@@ -12,39 +12,30 @@ type WordPrompt = {
 }
 
 const kanaBySymbol = new Map(characters.map((kana) => [kana.character, kana]))
+export const wordPracticePrompts: Record<keyof typeof wordBank, WordPrompt[]> = wordBank
 
-export function WordPractice({ script, mode }: { script: Character['script']; mode: WritingMode }) {
-  const [index, setIndex] = useState(0)
-  const prompts: WordPrompt[] = wordBank[script]
-  const prompt = prompts[index]
+export function WordPractice({ prompt, mode, navigation }: {
+  prompt: WordPrompt
+  mode: WritingMode
+  navigation: ReactNode
+}) {
   const isRecall = mode === 'recall'
 
-  function moveWord(offset: number) {
-    setIndex((current) => (current + offset + prompts.length) % prompts.length)
-  }
-
-  return <section className="panel stack">
-    <div className="controls between">
-      <h2>{prompt.meaning}</h2>
-      <span className="muted">Word {index + 1} of {prompts.length}</span>
+  return <section className="panel stack word-practice">
+    <div className="word-details stack">
+      {navigation}
+      <div className="word-prompt controls between">
+        <div>
+          <h1>{prompt.meaning}</h1>
+          <p>{!isRecall && <><strong lang="ja">{prompt.word}</strong> · </>}{prompt.romaji}</p>
+        </div>
+        <Pronounce text={prompt.word} />
+      </div>
+      {!isRecall && prompt.note && <p className="muted">{prompt.note}</p>}
     </div>
-    <label className="field">Word
-      <select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
-        {prompts.map(({ word, romaji, meaning }, position) => (
-          <option key={word} value={position}>
-            {isRecall ? romaji : word + ' · ' + romaji} · {meaning}
-          </option>
-        ))}
-      </select>
-    </label>
-    <div className="controls">
-      <button type="button" onClick={() => moveWord(-1)}>Previous word</button>
-      <button type="button" onClick={() => moveWord(1)}>Next word</button>
-      <Pronounce text={prompt.word} />
+    <div className="stack">
+      <WordPads key={prompt.word + mode} word={prompt.word} mode={mode} />
     </div>
-    <p><strong>{prompt.romaji}</strong>{!isRecall && <> · <span lang="ja">{prompt.word}</span></>}</p>
-    {!isRecall && prompt.note && <p className="muted">{prompt.note}</p>}
-    <WordPads key={prompt.word + mode} word={prompt.word} mode={mode} />
   </section>
 }
 
@@ -54,10 +45,9 @@ function WordPads({ word, mode }: { word: string; mode: WritingMode }) {
   const complete = kana.every((_, index) => completed[index])
 
   return <>
-    <p className="muted">Draw one kana in each numbered box.</p>
-    <div className="word-pads" data-length={kana.length}>
+    <div className="word-pads" role="group" aria-label="Draw one kana in each box" data-length={kana.length}>
       {kana.map((character, index) => <fieldset className="word-pad" key={index}>
-        <legend>Box {index + 1} of {kana.length}</legend>
+        <legend aria-label={`Box ${index + 1} of ${kana.length}`}>{index + 1}</legend>
         <DrawingPad character={character} mode={mode} onCompletionChange={(finished) => {
           setCompleted((current) => ({ ...current, [index]: finished }))
         }} />

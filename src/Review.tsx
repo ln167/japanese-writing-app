@@ -19,9 +19,8 @@ export function Review({ cards, onGrade }: { cards: Record<string, Card>; onGrad
   }).sort((first, second) => first.dueAt - second.dueAt)
   const card = queue[0]
 
-  return <div className="stack">
+  return <div className="review-screen stack">
     <header className="section-heading">
-      <p className="eyebrow">Spaced repetition</p>
       <h1>Daily review</h1>
       <p>{queue.length} {queue.length === 1 ? 'card' : 'cards'} due</p>
     </header>
@@ -44,10 +43,8 @@ function ReviewCard({ card, onGrade }: { card: Card; onGrade: (correct: boolean)
   }
   const { question, front, back, frontJapanese } = prompts[card.type]
   if (card.type === 'writing' && character) {
-    return <div className="stack">
-      <KanaExercise character={character} mode="recall" onComplete={(assisted) => onGrade(!assisted)} />
-      <button onClick={() => onGrade(false)}>I couldn’t write it</button>
-    </div>
+    return <KanaExercise character={character} mode="recall" onComplete={(assisted) => onGrade(!assisted)}
+      secondaryAction={<button onClick={() => onGrade(false)}>I couldn’t write it</button>} />
   }
 
   return <section className="panel stack review-card">

@@ -41,7 +41,6 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
   const [assisted, setAssisted] = useState(false);
   const [start, setStart] = useState<Point>();
   const [demonstration, setDemonstration] = useState<{ paths: string[]; replay: number }>();
-  const [feedback, setFeedback] = useState('');
   const drawing = useRef<{ pointer: number; points: Point[] } | null>(null);
   const expectedPath = useRef<SVGPathElement>(null);
   const animationLayer = useRef<SVGGElement>(null);
@@ -74,7 +73,6 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
     setAccepted([...accepted, points]);
     setFailures(0);
     const completesCharacter = strokeIndex + 1 === strokeCount;
-    setFeedback(completesCharacter ? 'Character complete.' : 'Good stroke.');
     if (completesCharacter) onCompletionChange?.(true);
   }
 
@@ -116,7 +114,6 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
     }
     setRejected(points);
     setFailures(failures + 1);
-    setFeedback('Try that stroke again.');
   }
 
   function demonstrate(paths: string[]) {
@@ -141,7 +138,6 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
     setRejected([]);
     setFailures(0);
     setDemonstration(undefined);
-    setFeedback('Drawing cleared.');
     onCompletionChange?.(false);
   }
 
@@ -152,18 +148,6 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
         viewBox="0 0 109 109"
         role="img"
         aria-label={`Drawing area. ${complete ? 'Character complete.' : `Draw stroke ${strokeIndex + 1} of ${strokeCount}.`}`}
-        style={{
-          display: 'block',
-          width: '100%',
-          maxWidth: 420,
-          aspectRatio: '1',
-          marginInline: 'auto',
-          borderRadius: 12,
-          border: '1px solid var(--line, #b9b3aa)',
-          background: 'var(--paper, #faf7ef)',
-          touchAction: 'none',
-          userSelect: 'none',
-        }}
         onPointerDown={beginStroke}
         onPointerMove={moveStroke}
         onPointerUp={finishStroke}
@@ -217,7 +201,7 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
         </g>
       </svg>
       <p className="drawing-feedback" aria-live="polite">
-        {complete ? feedback : `Stroke ${strokeIndex + 1} of ${strokeCount}.${feedback ? ` ${feedback}` : ''}`}
+        {complete ? 'Complete' : `${strokeIndex + 1} / ${strokeCount}${failures ? ' · Retry' : ''}`}
       </p>
       <div className="drawing-controls">
         {complete ? (
@@ -225,12 +209,12 @@ function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: Draw
         ) : (
           <>
             {mode === 'learn' && (
-              <button type="button" onClick={() => demonstrate(character.strokes)}>Watch stroke order</button>
+              <button type="button" onClick={() => demonstrate(character.strokes)}>Demo</button>
             )}
             {failures >= 2 && (
-              <button type="button" onClick={showHint}>{mode === 'recall' ? 'Show hint' : 'Show this stroke'}</button>
+              <button type="button" onClick={showHint}>Hint</button>
             )}
-            {failures >= 3 && <button type="button" onClick={skipStroke}>Use guide stroke</button>}
+            {failures >= 3 && <button type="button" onClick={skipStroke}>Guide</button>}
           </>
         )}
         <button type="button" onClick={clearDrawing}>Clear</button>

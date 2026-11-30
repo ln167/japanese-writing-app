@@ -1,17 +1,29 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Pronounce } from './audio'
 import DrawingPad, { type WritingMode } from './DrawingPad'
 import { characters, type Character } from './kana'
 import { lessons } from './lessons'
+import { MenuDialog } from './MenuDialog'
 import type { State } from './storage'
-import { WordPractice } from './WordPractice'
+import { WordPractice, wordPracticePrompts } from './WordPractice'
 
 type LearnMode = WritingMode | 'guided'
 
-export function Learn({ progress, onTrace, onLearn }: { progress: State['progress']; onTrace: (id: string) => void; onLearn: (id: string) => void }) {
+function adjacentIndex(index: number, offset: number, count: number) {
+  return (index + offset + count) % count
+}
+
+export function Learn({ progress, onTrace, onLearn, optionsOpen, onCloseOptions }: {
+  progress: State['progress']
+  onTrace: (id: string) => void
+  onLearn: (id: string) => void
+  optionsOpen: boolean
+  onCloseOptions: () => void
+}) {
   const [kind, setKind] = useState<'kana' | 'words'>('kana')
   const [selectedKana, setSelectedKana] = useState('')
   const [script, setScript] = useState<Character['script']>('hiragana')
+  const [wordIndex, setWordIndex] = useState(0)
   const [mode, setMode] = useState<LearnMode>('guided')
   const learned = new Set(progress.learnedKana)
   const completed = progress.completedLessons.length
@@ -24,10 +36,19 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
   const recall = character.id === pending?.id
   const practiceMode = mode === 'guided' ? 'practice' : mode
   const kanaMode = guided ? (recall ? 'recall' : 'learn') : practiceMode
+  const prompts = wordPracticePrompts[script]
 
   function moveKana(offset: number) {
-    const index = (kanaIndex + offset + characters.length) % characters.length
+    const index = adjacentIndex(kanaIndex, offset, characters.length)
     setSelectedKana(characters[index].id)
+  }
+
+  function movePractice(offset: number) {
+    if (kind === 'kana') {
+      moveKana(offset)
+      return
+    }
+    setWordIndex((current) => adjacentIndex(current, offset, prompts.length))
   }
 
   function finishKana() {
@@ -45,15 +66,21 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
     onLearn(character.id)
   }
 
-  return <div className="stack">
-    <header className="section-heading">
-      <h1>Learn to write Japanese</h1>
-    </header>
-    <div className="controls" role="group" aria-label="What to practice">
-      <button type="button" aria-pressed={kind === 'kana'} onClick={() => setKind('kana')}>Kana</button>
-      <button type="button" aria-pressed={kind === 'words'} onClick={() => setKind('words')}>Words</button>
-    </div>
-    <section className="panel stack">
+  const itemName = kind === 'kana' ? 'kana' : 'word'
+  const navigation = <nav className="practice-nav controls between" aria-label="Practice navigation">
+    <button type="button" aria-label={`Previous ${itemName}`} onClick={() => movePractice(-1)}>‹ Previous</button>
+    <button type="button" aria-label={`Next ${itemName}`} onClick={() => movePractice(1)}>Next ›</button>
+  </nav>
+
+  return <div className="learn-practice">
+    {kind === 'kana'
+      ? <KanaExercise character={character} mode={kanaMode} onComplete={finishKana} navigation={navigation} />
+      : <WordPractice prompt={prompts[wordIndex]} mode={practiceMode} navigation={navigation} />}
+    {optionsOpen && <MenuDialog title="Practice options" onClose={onCloseOptions}>
+      <div className="controls" role="group" aria-label="What to practice">
+        <button type="button" aria-pressed={kind === 'kana'} onClick={() => setKind('kana')}>Kana</button>
+        <button type="button" aria-pressed={kind === 'words'} onClick={() => setKind('words')}>Words</button>
+      </div>
       {kind === 'kana' && <>
         <div className="controls between">
           <h2>{completed} of {lessons.length} lessons</h2>
@@ -61,7 +88,7 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
         </div>
         <progress max={lessons.length} value={completed} aria-label="Kana course progress" />
       </>}
-      <div className="controls">
+      <div className="stack">
         {kind === 'kana' ? <>
           <label className="field">Lesson
             <select value={lesson.id} onChange={(event) => {
@@ -85,12 +112,24 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
               </optgroup>)}
             </select>
           </label>
-        </> : <label className="field">Script
-          <select value={script} onChange={(event) => setScript(event.target.value === 'katakana' ? 'katakana' : 'hiragana')}>
-            <option value="hiragana">Hiragana</option>
-            <option value="katakana">Katakana</option>
-          </select>
-        </label>}
+        </> : <>
+          <label className="field">Script
+            <select value={script} onChange={(event) => {
+              setScript(event.target.value === 'katakana' ? 'katakana' : 'hiragana')
+              setWordIndex(0)
+            }}>
+              <option value="hiragana">Hiragana</option>
+              <option value="katakana">Katakana</option>
+            </select>
+          </label>
+          <label className="field">Word
+            <select value={wordIndex} onChange={(event) => setWordIndex(Number(event.target.value))}>
+              {prompts.map(({ word, romaji, meaning }, index) => <option key={word} value={index}>
+                {practiceMode === 'recall' ? romaji : word + ' · ' + romaji} · {meaning}
+              </option>)}
+            </select>
+          </label>
+        </>}
         <label className="field">Mode
           <select value={kind === 'kana' ? mode : practiceMode} onChange={(event) => {
             const value = event.target.value
@@ -103,31 +142,33 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
           </select>
         </label>
       </div>
-      {kind === 'kana' && <div className="controls">
-        <button type="button" onClick={() => moveKana(-1)}>Previous kana</button>
-        <button type="button" onClick={() => moveKana(1)}>Next kana</button>
-      </div>}
-    </section>
-    {kind === 'kana'
-      ? <KanaExercise character={character} mode={kanaMode} onComplete={finishKana} />
-      : <WordPractice key={script} script={script} mode={practiceMode} />}
+    </MenuDialog>}
   </div>
 }
 
-export function KanaExercise({ character, mode, onComplete }: {
+export function KanaExercise({ character, mode, onComplete, navigation, secondaryAction }: {
   character: Character
   mode: WritingMode
   onComplete: (assisted: boolean) => void
+  navigation?: ReactNode
+  secondaryAction?: ReactNode
 }) {
+  const isRecall = mode === 'recall'
+  const Heading = navigation ? 'h1' : 'h2'
+
   return <section className="panel exercise">
-    <div className="exercise-intro stack">
-      <p className="eyebrow">{character.script}</p>
-      <h2>{mode === 'learn' ? 'Trace' : 'Write'} <span lang={mode === 'recall' ? undefined : 'ja'}>
-        {mode === 'recall' ? character.reading : character.character}
-      </span></h2>
-      <p className="muted">{mode === 'recall' ? 'Write from memory.' : 'Follow the stroke order on the pad.'}</p>
-      {mode !== 'recall' && <p className="reading">{character.reading}</p>}
-      <Pronounce text={character.character} />
+    <div className="exercise-intro">
+      {navigation}
+      <div className="kana-prompt controls between">
+        <div>
+          <Heading>{mode === 'learn' ? 'Trace' : 'Write'} <span lang={isRecall ? undefined : 'ja'}>
+            {isRecall ? character.reading : character.character}
+          </span></Heading>
+          <p className="muted">{character.script}{!isRecall && <> · {character.reading}</>}</p>
+        </div>
+        <Pronounce text={character.character} />
+      </div>
+      {secondaryAction && <div className="controls">{secondaryAction}</div>}
     </div>
     <DrawingPad character={character} mode={mode} onComplete={onComplete} />
   </section>

@@ -25,5 +25,5 @@ export function Pronounce({ text }: { text: string }) {
     utterance.rate = rate
     window.speechSynthesis.cancel()
     window.speechSynthesis.speak(utterance)
-  }}>{voice ? 'Listen' : 'Japanese voice unavailable'}</button>
+  }}>{voice ? 'Listen' : 'Audio unavailable'}</button>
 }
