@@ -2,6 +2,8 @@
 
 Kana Trail is a free, offline-capable Japanese learning app for beginners. Learn the 46 basic hiragana and 46 basic katakana, practice stroke order and recall, and read the three chapters of *The Blue Key*. The review queue schedules writing, reading, and vocabulary separately.
 
+[Open Kana Trail](https://ln167.github.io/japanese-writing-app/).
+
 ## Use it
 
 Open the site once while online and wait for **Ready offline**. On iPhone or iPad, use **Share → Add to Home Screen** in Safari. On Android or desktop, use the browser’s install option when available.

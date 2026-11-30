@@ -2,7 +2,7 @@
 
 ## Resume
 
-The four learner screens, backup and production build are ready. GitHub Pages is configured for the public repository. Push the release, then verify the hosted app and the offline learner flow.
+The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted build passed Chrome checks for the learner flow, progress backup, offline reopen, and installability. Touch and pen checks used emulation. Physical mobile installation remains unverified.
 
 ## Rulings
 
@@ -16,5 +16,5 @@ The four learner screens, backup and production build are ready. GitHub Pages is
 - [x] Import KanjiVG and implement handwriting.
 - [x] Complete kana lessons, progress backup, and reviews.
 - [x] Add the three story chapters.
-- [ ] Build and verify the installable offline app.
-- [ ] Publish to GitHub Pages and verify the hosted build.
+- [x] Build and verify the installable offline app.
+- [x] Publish to GitHub Pages and verify the hosted build.
