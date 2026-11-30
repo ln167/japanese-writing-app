@@ -1,0 +1,546 @@
+{
+  "vocabulary": {
+    "watashi": {
+      "word": "わたし",
+      "reading": "わたし",
+      "meaning": "I / me"
+    },
+    "wa": {
+      "word": "は",
+      "reading": "わ",
+      "meaning": "topic marker",
+      "note": "Read this particle as wa. It marks what the sentence is about."
+    },
+    "alex": {
+      "word": "アレックス",
+      "reading": "アレックス",
+      "meaning": "Alex"
+    },
+    "desu": {
+      "word": "です",
+      "reading": "です",
+      "meaning": "is / am / are (polite)"
+    },
+    "kyou": {
+      "word": "きょう",
+      "reading": "きょう",
+      "meaning": "today"
+    },
+    "nihon": {
+      "word": "日本",
+      "reading": "にほん",
+      "meaning": "Japan"
+    },
+    "ni": {
+      "word": "に",
+      "reading": "に",
+      "meaning": "to / at",
+      "note": "With a movement verb, it can mark the destination."
+    },
+    "kimashita": {
+      "word": "来ました",
+      "reading": "きました",
+      "meaning": "came / arrived",
+      "note": "This is the polite past form of 来る (くる), meaning ‘to come.’"
+    },
+    "kuukou": {
+      "word": "空港",
+      "reading": "くうこう",
+      "meaning": "airport"
+    },
+    "de": {
+      "word": "で",
+      "reading": "で",
+      "meaning": "at (where an action happens)"
+    },
+    "aoi": {
+      "word": "青い",
+      "reading": "あおい",
+      "meaning": "blue"
+    },
+    "kagi": {
+      "word": "かぎ",
+      "reading": "かぎ",
+      "meaning": "key"
+    },
+    "wo": {
+      "word": "を",
+      "reading": "お",
+      "meaning": "direct object marker",
+      "note": "Read this particle as o. It marks what the action is done to."
+    },
+    "mitsukemashita": {
+      "word": "見つけました",
+      "reading": "みつけました",
+      "meaning": "found",
+      "note": "This is the polite past form of 見つける (みつける), meaning ‘to find.’"
+    },
+    "kore": {
+      "word": "これ",
+      "reading": "これ",
+      "meaning": "this (thing)"
+    },
+    "dare": {
+      "word": "だれ",
+      "reading": "だれ",
+      "meaning": "who"
+    },
+    "no": {
+      "word": "の",
+      "reading": "の",
+      "meaning": "of / belonging to",
+      "note": "After だれ it gives だれの, meaning ‘whose.’"
+    },
+    "ka": {
+      "word": "か",
+      "reading": "か",
+      "meaning": "question marker"
+    },
+    "eki": {
+      "word": "駅",
+      "reading": "えき",
+      "meaning": "train station"
+    },
+    "yui": {
+      "word": "ユイさん",
+      "reading": "ユイさん",
+      "meaning": "Yui",
+      "note": "さん is a polite suffix used after someone’s name."
+    },
+    "aimashita": {
+      "word": "会いました",
+      "reading": "あいました",
+      "meaning": "met",
+      "note": "に can mark the person you meet with 会う (あう)."
+    },
+    "tomodachi": {
+      "word": "友だち",
+      "reading": "ともだち",
+      "meaning": "friend"
+    },
+    "niwa": {
+      "word": "には",
+      "reading": "には",
+      "meaning": "on / as for what’s on",
+      "note": "に marks the key as the surface. は brings it into focus."
+    },
+    "sora": {
+      "word": "ソラ",
+      "reading": "ソラ",
+      "meaning": "Sora (the café’s name)"
+    },
+    "to": {
+      "word": "と",
+      "reading": "と",
+      "meaning": "quotation marker",
+      "note": "It follows the exact words someone says or that are written somewhere."
+    },
+    "kaitearimasu": {
+      "word": "書いてあります",
+      "reading": "かいてあります",
+      "meaning": "is written",
+      "note": "This describes the visible result of someone writing something."
+    },
+    "mae": {
+      "word": "前",
+      "reading": "まえ",
+      "meaning": "front / in front"
+    },
+    "kafe": {
+      "word": "カフェ",
+      "reading": "カフェ",
+      "meaning": "café"
+    },
+    "iimashita": {
+      "word": "言いました",
+      "reading": "いいました",
+      "meaning": "said"
+    },
+    "issho": {
+      "word": "いっしょに",
+      "reading": "いっしょに",
+      "meaning": "together"
+    },
+    "ikimashita": {
+      "word": "行きました",
+      "reading": "いきました",
+      "meaning": "went"
+    },
+    "koohii": {
+      "word": "コーヒー",
+      "reading": "コーヒー",
+      "meaning": "coffee",
+      "note": "Each ー holds the preceding vowel for another beat."
+    },
+    "kudasai": {
+      "word": "ください",
+      "reading": "ください",
+      "meaning": "please give me"
+    },
+    "teninsan": {
+      "word": "店員さん",
+      "reading": "てんいんさん",
+      "meaning": "shop or café employee"
+    },
+    "misemashita": {
+      "word": "見せました",
+      "reading": "みせました",
+      "meaning": "showed"
+    },
+    "omise": {
+      "word": "お店",
+      "reading": "おみせ",
+      "meaning": "shop / business",
+      "note": "The prefix お makes 店 (みせ) sound more polite."
+    },
+    "hai": {
+      "word": "はい",
+      "reading": "はい",
+      "meaning": "yes"
+    },
+    "soudesu": {
+      "word": "そうです",
+      "reading": "そうです",
+      "meaning": "that’s right"
+    },
+    "arigatou": {
+      "word": "ありがとうございます",
+      "reading": "ありがとうございます",
+      "meaning": "thank you (polite)"
+    },
+    "oishikatta": {
+      "word": "おいしかったです",
+      "reading": "おいしかったです",
+      "meaning": "was delicious",
+      "note": "おいしい becomes おいしかった in the past. です makes the statement polite."
+    }
+  },
+  "chapters": [
+    {
+      "id": "chapter-01",
+      "title": "Arrival in Japan",
+      "opening": "Alex lands in Japan and finds something unexpected at the airport.",
+      "vocabulary": [
+        "nihon",
+        "kuukou",
+        "aoi",
+        "kagi",
+        "mitsukemashita"
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "watashi",
+            "wa",
+            "alex",
+            "desu",
+            "。"
+          ],
+          "romaji": "Watashi wa Arekkusu desu.",
+          "en": "I’m Alex."
+        },
+        {
+          "tokens": [
+            "kyou",
+            "、",
+            "nihon",
+            "ni",
+            "kimashita",
+            "。"
+          ],
+          "romaji": "Kyō, Nihon ni kimashita.",
+          "en": "I arrived in Japan today."
+        },
+        {
+          "tokens": [
+            "kuukou",
+            "de",
+            "aoi",
+            "kagi",
+            "wo",
+            "mitsukemashita",
+            "。"
+          ],
+          "romaji": "Kūkō de aoi kagi o mitsukemashita.",
+          "en": "I found a blue key at the airport."
+        },
+        {
+          "tokens": [
+            "kore",
+            "wa",
+            "dare",
+            "no",
+            "kagi",
+            "desu",
+            "ka",
+            "。"
+          ],
+          "romaji": "Kore wa dare no kagi desu ka?",
+          "en": "Whose key is this?"
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Introduce yourself with は and です",
+          "example": "わたしはアレックスです。",
+          "explanation": "わたしは sets the topic as ‘I.’ アレックスです says ‘am Alex.’ Read the topic particle は as wa."
+        },
+        {
+          "title": "Say where an action happens with で",
+          "example": "空港で青いかぎを見つけました。",
+          "explanation": "空港で means ‘at the airport.’ を marks the blue key as the thing Alex found."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "Where did Alex find the key?",
+          "choices": [
+            "At the airport",
+            "At the station",
+            "At home"
+          ],
+          "correct": 0
+        },
+        {
+          "prompt": "What color is the key?",
+          "choices": [
+            "White",
+            "Red",
+            "Blue"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "chapter-02",
+      "title": "Meeting Yui",
+      "opening": "A friend at the station recognizes the writing on the blue key.",
+      "vocabulary": [
+        "eki",
+        "tomodachi",
+        "kafe",
+        "issho"
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "eki",
+            "de",
+            "yui",
+            "ni",
+            "aimashita",
+            "。"
+          ],
+          "romaji": "Eki de Yui-san ni aimashita.",
+          "en": "I met Yui at the station."
+        },
+        {
+          "tokens": [
+            "yui",
+            "wa",
+            "nihon",
+            "no",
+            "tomodachi",
+            "desu",
+            "。"
+          ],
+          "romaji": "Yui-san wa Nihon no tomodachi desu.",
+          "en": "Yui is my friend from Japan."
+        },
+        {
+          "tokens": [
+            "kagi",
+            "niwa",
+            "「",
+            "sora",
+            "」",
+            "to",
+            "kaitearimasu",
+            "。"
+          ],
+          "romaji": "Kagi ni wa ‘Sora’ to kaite arimasu.",
+          "en": "‘Sora’ is written on the key."
+        },
+        {
+          "tokens": [
+            "yui",
+            "wa",
+            "「",
+            "sora",
+            "wa",
+            "eki",
+            "no",
+            "mae",
+            "no",
+            "kafe",
+            "desu",
+            "」",
+            "to",
+            "iimashita",
+            "。"
+          ],
+          "romaji": "Yui-san wa ‘Sora wa eki no mae no kafe desu’ to iimashita.",
+          "en": "Yui said, ‘Sora is the café in front of the station.’"
+        },
+        {
+          "tokens": [
+            "issho",
+            "kafe",
+            "ni",
+            "ikimashita",
+            "。"
+          ],
+          "romaji": "Issho ni kafe ni ikimashita.",
+          "en": "We went to the café together."
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Connect nouns with の",
+          "example": "駅の前のカフェ",
+          "explanation": "駅の前 means ‘the front of the station.’ The next の links that location to カフェ, giving ‘the café in front of the station.’"
+        },
+        {
+          "title": "Quote words with と",
+          "example": "「ソラ」と書いてあります。",
+          "explanation": "と comes after the exact text on the key. Before 言いました, the same particle marks what someone said."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What is written on the key?",
+          "choices": [
+            "アレックス",
+            "ソラ",
+            "ユイ"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Where is the café?",
+          "choices": [
+            "In the airport",
+            "Inside a hotel",
+            "In front of the station"
+          ],
+          "correct": 2
+        }
+      ]
+    },
+    {
+      "id": "chapter-03",
+      "title": "Coffee at Sora",
+      "opening": "Alex and Yui order coffee and find out who lost the key.",
+      "vocabulary": [
+        "koohii",
+        "kudasai",
+        "teninsan",
+        "omise",
+        "arigatou"
+      ],
+      "sentences": [
+        {
+          "tokens": [
+            "「",
+            "koohii",
+            "wo",
+            "kudasai",
+            "。",
+            "」"
+          ],
+          "romaji": "‘Kōhī o kudasai.’",
+          "en": "‘Coffee, please.’"
+        },
+        {
+          "tokens": [
+            "teninsan",
+            "ni",
+            "kagi",
+            "wo",
+            "misemashita",
+            "。"
+          ],
+          "romaji": "Ten’in-san ni kagi o misemashita.",
+          "en": "I showed the employee the key."
+        },
+        {
+          "tokens": [
+            "「",
+            "kore",
+            "wa",
+            "omise",
+            "no",
+            "kagi",
+            "desu",
+            "ka",
+            "。",
+            "」"
+          ],
+          "romaji": "‘Kore wa omise no kagi desu ka?’",
+          "en": "‘Is this the café’s key?’"
+        },
+        {
+          "tokens": [
+            "teninsan",
+            "wa",
+            "「",
+            "hai",
+            "、",
+            "soudesu",
+            "。",
+            "arigatou",
+            "」",
+            "to",
+            "iimashita",
+            "。"
+          ],
+          "romaji": "Ten’in-san wa ‘Hai, sō desu. Arigatō gozaimasu’ to iimashita.",
+          "en": "The employee said, ‘Yes, it is. Thank you.’"
+        },
+        {
+          "tokens": [
+            "koohii",
+            "wa",
+            "oishikatta",
+            "。"
+          ],
+          "romaji": "Kōhī wa oishikatta desu.",
+          "en": "The coffee was delicious."
+        }
+      ],
+      "grammar": [
+        {
+          "title": "Order politely with をください",
+          "example": "コーヒーをください。",
+          "explanation": "Put the item first, followed by をください. For example, みずをください means ‘water, please.’"
+        },
+        {
+          "title": "Ask a polite question with か",
+          "example": "これはお店のかぎですか。",
+          "explanation": "Add か after です to turn a polite statement into a question. お店のかぎ means ‘the café’s key.’"
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What did Alex order?",
+          "choices": [
+            "Tea",
+            "Coffee",
+            "Water"
+          ],
+          "correct": 1
+        },
+        {
+          "prompt": "Who did the key belong to?",
+          "choices": [
+            "Alex",
+            "Yui",
+            "The café"
+          ],
+          "correct": 2
+        }
+      ]
+    }
+  ]
+}
