@@ -104,3 +104,18 @@ input { max-width: 100%; accent-color: var(--accent); }
   .exercise { grid-template-columns: minmax(11rem, 1fr) minmax(0, 2.15fr); }
   .drawing-pad { width: min(100%, 420px); justify-self: start; }
 }
+
+.word-pads { display: grid; gap: .65rem; }
+.word-pad {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: .7rem;
+  padding: .65rem;
+}
+.word-pad legend { font-size: .85rem; color: var(--muted); }
+.word-pad .drawing-pad { width: 100%; }
+@media (min-width: 620px) {
+  .word-pads[data-length="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .word-pads[data-length="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -4,10 +4,13 @@ import { defaultStrokeTolerance, sampleCount, validateStroke, type Point } from 
 
 export const StrokeToleranceContext = createContext(defaultStrokeTolerance);
 
+export type WritingMode = 'learn' | 'practice' | 'recall';
+
 type DrawingPadProps = {
   character: Character;
-  mode: 'learn' | 'practice' | 'recall';
-  onComplete: (assisted: boolean) => void;
+  mode: WritingMode;
+  onComplete?: (assisted: boolean) => void;
+  onCompletionChange?: (complete: boolean) => void;
 };
 
 function pointInSurface(event: PointerEvent<SVGSVGElement>): Point | undefined {
@@ -29,7 +32,7 @@ export default function DrawingPad(props: DrawingPadProps) {
   return <StrokeAttempt key={`${props.character.id}-${props.mode}`} {...props} />;
 }
 
-function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
+function StrokeAttempt({ character, mode, onComplete, onCompletionChange }: DrawingPadProps) {
   const tolerance = useContext(StrokeToleranceContext);
   const [accepted, setAccepted] = useState<(Point[] | null)[]>([]);
   const [current, setCurrent] = useState<Point[]>([]);
@@ -70,7 +73,9 @@ function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
   function acceptStroke(points: Point[] | null) {
     setAccepted([...accepted, points]);
     setFailures(0);
-    setFeedback(strokeIndex + 1 === strokeCount ? 'Character complete.' : 'Good stroke.');
+    const completesCharacter = strokeIndex + 1 === strokeCount;
+    setFeedback(completesCharacter ? 'Character complete.' : 'Good stroke.');
+    if (completesCharacter) onCompletionChange?.(true);
   }
 
   function beginStroke(event: PointerEvent<SVGSVGElement>) {
@@ -137,6 +142,7 @@ function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
     setFailures(0);
     setDemonstration(undefined);
     setFeedback('Drawing cleared.');
+    onCompletionChange?.(false);
   }
 
   return (
@@ -215,7 +221,7 @@ function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
       </p>
       <div className="drawing-controls">
         {complete ? (
-          <button type="button" className="primary" onClick={() => onComplete(assisted)}>Continue</button>
+          onComplete && <button type="button" className="primary" onClick={() => onComplete(assisted)}>Continue</button>
         ) : (
           <>
             {mode === 'learn' && (

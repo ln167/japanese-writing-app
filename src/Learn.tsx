@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { Pronounce } from './audio'
-import DrawingPad from './DrawingPad'
+import DrawingPad, { type WritingMode } from './DrawingPad'
 import { characters, type Character } from './kana'
 import { lessons } from './lessons'
 import type { State } from './storage'
+import { WordPractice } from './WordPractice'
 
 export function Learn({ progress, onTrace, onLearn }: { progress: State['progress']; onTrace: (id: string) => void; onLearn: (id: string) => void }) {
   const [selectedId, setSelectedId] = useState('')
@@ -63,7 +64,7 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
 
 export function KanaExercise({ character, mode, onComplete }: {
   character: Character
-  mode: 'learn' | 'practice' | 'recall'
+  mode: WritingMode
   onComplete: (assisted: boolean) => void
 }) {
   return <section className="panel exercise">
@@ -83,26 +84,33 @@ export function KanaExercise({ character, mode, onComplete }: {
 export function Write() {
   const [script, setScript] = useState<Character['script']>('hiragana')
   const [index, setIndex] = useState(0)
-  const [mode, setMode] = useState<'learn' | 'practice' | 'recall'>('practice')
+  const [mode, setMode] = useState<WritingMode>('practice')
+  const [practice, setPractice] = useState<'kana' | 'words'>('kana')
   const items = characters.filter((item) => item.script === script)
 
   return <div className="stack">
-    <header className="section-heading"><p className="eyebrow">Handwriting</p><h1>Practice kana</h1></header>
+    <header className="section-heading"><p className="eyebrow">Handwriting</p><h1>{practice === 'kana' ? 'Practice kana' : 'Practice words'}</h1></header>
+    <div className="controls" role="group" aria-label="What to practice">
+      <button type="button" aria-pressed={practice === 'kana'} onClick={() => setPractice('kana')}>Single kana</button>
+      <button type="button" aria-pressed={practice === 'words'} onClick={() => setPractice('words')}>Words</button>
+    </div>
     <section className="panel controls">
       <label className="field">Script<select value={script} onChange={(event) => {
         setScript(event.target.value === 'katakana' ? 'katakana' : 'hiragana')
         setIndex(0)
       }}><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option></select></label>
-      <label className="field">Kana<select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
+      {practice === 'kana' && <label className="field">Kana<select value={index} onChange={(event) => setIndex(Number(event.target.value))}>
         {items.map((item, position) => <option key={item.id} value={position}>
           {mode === 'recall' ? item.reading : item.character + ' · ' + item.reading}
         </option>)}
-      </select></label>
+      </select></label>}
       <label className="field">Mode<select value={mode} onChange={(event) => {
         const value = event.target.value
         if (value === 'learn' || value === 'practice' || value === 'recall') setMode(value)
       }}><option value="learn">Trace</option><option value="practice">Practice</option><option value="recall">Recall</option></select></label>
     </section>
-    <KanaExercise character={items[index]} mode={mode} onComplete={() => setIndex((index + 1) % items.length)} />
+    {practice === 'kana'
+      ? <KanaExercise character={items[index]} mode={mode} onComplete={() => setIndex((index + 1) % items.length)} />
+      : <WordPractice key={script} script={script} mode={mode} />}
   </div>
 }

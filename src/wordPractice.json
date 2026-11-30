@@ -1,0 +1,393 @@
+{
+  "hiragana": [
+    {
+      "word": "あお",
+      "romaji": "ao",
+      "meaning": "blue"
+    },
+    {
+      "word": "いぬ",
+      "romaji": "inu",
+      "meaning": "dog"
+    },
+    {
+      "word": "うみ",
+      "romaji": "umi",
+      "meaning": "sea"
+    },
+    {
+      "word": "えき",
+      "romaji": "eki",
+      "meaning": "train station"
+    },
+    {
+      "word": "かさ",
+      "romaji": "kasa",
+      "meaning": "umbrella"
+    },
+    {
+      "word": "くつ",
+      "romaji": "kutsu",
+      "meaning": "shoes"
+    },
+    {
+      "word": "けむり",
+      "romaji": "kemuri",
+      "meaning": "smoke"
+    },
+    {
+      "word": "こえ",
+      "romaji": "koe",
+      "meaning": "voice"
+    },
+    {
+      "word": "すし",
+      "romaji": "sushi",
+      "meaning": "sushi"
+    },
+    {
+      "word": "せかい",
+      "romaji": "sekai",
+      "meaning": "world"
+    },
+    {
+      "word": "そら",
+      "romaji": "sora",
+      "meaning": "sky"
+    },
+    {
+      "word": "たいこ",
+      "romaji": "taiko",
+      "meaning": "drum"
+    },
+    {
+      "word": "ちち",
+      "romaji": "chichi",
+      "meaning": "my father"
+    },
+    {
+      "word": "てを",
+      "romaji": "te o",
+      "meaning": "hand + object marker",
+      "note": "Used in てをあらう (wash your hands). を is pronounced o."
+    },
+    {
+      "word": "とり",
+      "romaji": "tori",
+      "meaning": "bird"
+    },
+    {
+      "word": "なつ",
+      "romaji": "natsu",
+      "meaning": "summer"
+    },
+    {
+      "word": "にく",
+      "romaji": "niku",
+      "meaning": "meat"
+    },
+    {
+      "word": "ねこ",
+      "romaji": "neko",
+      "meaning": "cat"
+    },
+    {
+      "word": "のり",
+      "romaji": "nori",
+      "meaning": "nori seaweed"
+    },
+    {
+      "word": "はな",
+      "romaji": "hana",
+      "meaning": "flower"
+    },
+    {
+      "word": "ひと",
+      "romaji": "hito",
+      "meaning": "person"
+    },
+    {
+      "word": "ふね",
+      "romaji": "fune",
+      "meaning": "boat"
+    },
+    {
+      "word": "へや",
+      "romaji": "heya",
+      "meaning": "room"
+    },
+    {
+      "word": "ほし",
+      "romaji": "hoshi",
+      "meaning": "star"
+    },
+    {
+      "word": "あめ",
+      "romaji": "ame",
+      "meaning": "rain"
+    },
+    {
+      "word": "もり",
+      "romaji": "mori",
+      "meaning": "forest"
+    },
+    {
+      "word": "ゆき",
+      "romaji": "yuki",
+      "meaning": "snow"
+    },
+    {
+      "word": "よる",
+      "romaji": "yoru",
+      "meaning": "night"
+    },
+    {
+      "word": "れきし",
+      "romaji": "rekishi",
+      "meaning": "history"
+    },
+    {
+      "word": "ろく",
+      "romaji": "roku",
+      "meaning": "six"
+    },
+    {
+      "word": "わたし",
+      "romaji": "watashi",
+      "meaning": "I / me"
+    },
+    {
+      "word": "ほん",
+      "romaji": "hon",
+      "meaning": "book"
+    },
+    {
+      "word": "さかな",
+      "romaji": "sakana",
+      "meaning": "fish"
+    },
+    {
+      "word": "おかね",
+      "romaji": "okane",
+      "meaning": "money"
+    },
+    {
+      "word": "くるま",
+      "romaji": "kuruma",
+      "meaning": "car"
+    },
+    {
+      "word": "つくえ",
+      "romaji": "tsukue",
+      "meaning": "desk"
+    },
+    {
+      "word": "いいえ",
+      "romaji": "iie",
+      "meaning": "no"
+    },
+    {
+      "word": "やさい",
+      "romaji": "yasai",
+      "meaning": "vegetables"
+    }
+  ],
+  "katakana": [
+    {
+      "word": "アイス",
+      "romaji": "aisu",
+      "meaning": "ice cream"
+    },
+    {
+      "word": "ウシ",
+      "romaji": "ushi",
+      "meaning": "cow"
+    },
+    {
+      "word": "エコ",
+      "romaji": "eko",
+      "meaning": "eco-friendly"
+    },
+    {
+      "word": "オイル",
+      "romaji": "oiru",
+      "meaning": "oil"
+    },
+    {
+      "word": "カメラ",
+      "romaji": "kamera",
+      "meaning": "camera"
+    },
+    {
+      "word": "キウイ",
+      "romaji": "kiui",
+      "meaning": "kiwi fruit"
+    },
+    {
+      "word": "クラス",
+      "romaji": "kurasu",
+      "meaning": "class"
+    },
+    {
+      "word": "ケア",
+      "romaji": "kea",
+      "meaning": "care"
+    },
+    {
+      "word": "ココア",
+      "romaji": "kokoa",
+      "meaning": "cocoa"
+    },
+    {
+      "word": "サル",
+      "romaji": "saru",
+      "meaning": "monkey"
+    },
+    {
+      "word": "シカ",
+      "romaji": "shika",
+      "meaning": "deer"
+    },
+    {
+      "word": "スリ",
+      "romaji": "suri",
+      "meaning": "pickpocket"
+    },
+    {
+      "word": "セミ",
+      "romaji": "semi",
+      "meaning": "cicada"
+    },
+    {
+      "word": "ソロ",
+      "romaji": "soro",
+      "meaning": "solo"
+    },
+    {
+      "word": "タコ",
+      "romaji": "tako",
+      "meaning": "octopus"
+    },
+    {
+      "word": "チリ",
+      "romaji": "chiri",
+      "meaning": "Chile"
+    },
+    {
+      "word": "ツナ",
+      "romaji": "tsuna",
+      "meaning": "tuna"
+    },
+    {
+      "word": "テニス",
+      "romaji": "tenisu",
+      "meaning": "tennis"
+    },
+    {
+      "word": "トマト",
+      "romaji": "tomato",
+      "meaning": "tomato"
+    },
+    {
+      "word": "ナス",
+      "romaji": "nasu",
+      "meaning": "eggplant"
+    },
+    {
+      "word": "ニス",
+      "romaji": "nisu",
+      "meaning": "varnish"
+    },
+    {
+      "word": "イヌ",
+      "romaji": "inu",
+      "meaning": "dog"
+    },
+    {
+      "word": "ネコ",
+      "romaji": "neko",
+      "meaning": "cat"
+    },
+    {
+      "word": "ノリ",
+      "romaji": "nori",
+      "meaning": "nori seaweed"
+    },
+    {
+      "word": "ハム",
+      "romaji": "hamu",
+      "meaning": "ham"
+    },
+    {
+      "word": "ヒント",
+      "romaji": "hinto",
+      "meaning": "hint"
+    },
+    {
+      "word": "フタ",
+      "romaji": "futa",
+      "meaning": "lid"
+    },
+    {
+      "word": "ヘラ",
+      "romaji": "hera",
+      "meaning": "spatula"
+    },
+    {
+      "word": "ホタル",
+      "romaji": "hotaru",
+      "meaning": "firefly"
+    },
+    {
+      "word": "マスク",
+      "romaji": "masuku",
+      "meaning": "face mask"
+    },
+    {
+      "word": "ミルク",
+      "romaji": "miruku",
+      "meaning": "milk"
+    },
+    {
+      "word": "メモ",
+      "romaji": "memo",
+      "meaning": "note"
+    },
+    {
+      "word": "モモ",
+      "romaji": "momo",
+      "meaning": "peach"
+    },
+    {
+      "word": "タイヤ",
+      "romaji": "taiya",
+      "meaning": "tire"
+    },
+    {
+      "word": "ユリ",
+      "romaji": "yuri",
+      "meaning": "lily"
+    },
+    {
+      "word": "ヨシ",
+      "romaji": "yoshi",
+      "meaning": "common reed"
+    },
+    {
+      "word": "レモン",
+      "romaji": "remon",
+      "meaning": "lemon"
+    },
+    {
+      "word": "ワニ",
+      "romaji": "wani",
+      "meaning": "crocodile"
+    },
+    {
+      "word": "テヲ",
+      "romaji": "te o",
+      "meaning": "hand + object marker",
+      "note": "Katakana practice spelling of てを. ヲ is pronounced o here."
+    }
+  ]
+}
