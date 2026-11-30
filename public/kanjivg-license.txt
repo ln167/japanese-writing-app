@@ -2,6 +2,6 @@ Kana stroke paths adapted from KanjiVG by Ulrich Apel.
 Copyright (C) 2009/2010/2011 Ulrich Apel.
 Project site: https://kanjivg.tagaini.net/
 Source: https://github.com/KanjiVG/kanjivg/tree/9b39713b8901dbd8ac7fc69d27935168e3e44553
-Changes: Selected 92 basic kana and extracted their ordered SVG paths into JSON.
+Changes: Selected 92 basic kana and extracted their ordered SVG paths into JSON. The app moves the two stroke paths for い closer together.
 The adapted stroke data is licensed under Creative Commons Attribution-ShareAlike 3.0 Unported.
 License: https://creativecommons.org/licenses/by-sa/3.0/
