@@ -66,6 +66,22 @@ describe('progress storage', () => {
     await expect(importState(file)).resolves.toEqual(state)
   })
 
+  it('defaults older backups to forgiving tolerance and preserves their progress', async () => {
+    const settings = { ...state.settings, strokeTolerance: undefined }
+    const file = new File([JSON.stringify({ ...state, settings })], 'progress.json')
+
+    await expect(importState(file)).resolves.toEqual({
+      ...state, settings: { ...state.settings, strokeTolerance: 'forgiving' },
+    })
+  })
+
+  it('preserves strict stroke tolerance from a backup', async () => {
+    const strictState = { ...state, settings: { ...state.settings, strokeTolerance: 'strict' } }
+    const file = new File([JSON.stringify(strictState)], 'progress.json')
+
+    await expect(importState(file)).resolves.toEqual(strictState)
+  })
+
   it('rejects malformed JSON', async () => {
     const file = new File(['{'], 'progress.json')
 
@@ -74,6 +90,7 @@ describe('progress storage', () => {
 
   it.each([
     ['an unsupported version', { ...state, version: 2 }],
+    ['an invalid stroke tolerance', { ...state, settings: { ...state.settings, strokeTolerance: 'unknown' } }],
     ['duplicate lessons', { ...state, progress: { ...state.progress, completedLessons: ['lesson', 'lesson'] } }],
     ['a completed lesson with no learned kana', { ...state, progress: { ...state.progress, learnedKana: [] } }],
     ['an invalid review level', { ...state, reviews: { [writing.id]: { ...writing, level: 7 } } }],

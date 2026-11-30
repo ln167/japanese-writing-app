@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { AudioRate } from './audio'
+import { StrokeToleranceContext } from './DrawingPad'
 import { Learn, Write } from './Learn'
 import { completedLessonIds } from './lessons'
 import { Review } from './Review'
 import Stories from './Stories'
 import { exportState, importState, loadState, saveState, storageKey, type State } from './storage'
 import { newCard, schedule, type Card, type ReviewType } from './srs'
+import { isStrokeTolerance } from './strokes'
 
 const screens = ['Learn', 'Write', 'Stories', 'Review'] as const
 type Screen = typeof screens[number]
@@ -144,6 +146,16 @@ export default function App() {
           </label>
         </section>
         <section className="panel stack">
+          <h2>Handwriting</h2>
+          <label className="field">Stroke tolerance
+            <select value={state.settings.strokeTolerance} onChange={(event) => {
+              const strokeTolerance = event.target.value
+              if (!isStrokeTolerance(strokeTolerance)) return
+              updateState((current) => ({ ...current, settings: { ...current.settings, strokeTolerance } }))
+            }}><option value="forgiving">Forgiving</option><option value="strict">Strict</option></select>
+          </label>
+        </section>
+        <section className="panel stack">
           <h2>Your progress</h2>
           <p>Progress stays in this browser. Keep a backup to move it to another device or restore it later.</p>
           <div className="controls"><button onClick={() => exportState(state)}>Export JSON</button>
@@ -151,7 +163,9 @@ export default function App() {
           <p role="status">{backupStatus}</p>
           <p><a href="./kanjivg-license.txt">Stroke data credits</a></p>
         </section>
-      </div> : <div key={imported}>{views[screen]}</div>}
+      </div> : <StrokeToleranceContext.Provider value={state.settings.strokeTolerance}>
+        <div key={imported}>{views[screen]}</div>
+      </StrokeToleranceContext.Provider>}
       {cacheStatus && <p className="offline-status" role="status">{cacheStatus}</p>}
     </main>
     <nav className="site-nav" aria-label="Learning screens">

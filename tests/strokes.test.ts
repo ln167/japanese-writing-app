@@ -38,6 +38,13 @@ describe('validateStroke', () => {
     expect(validateStroke(drawn, reference)).toBe(false);
   });
 
+  it('accepts a moderate offset by default and rejects it in strict mode', () => {
+    const drawn = reference.map(({ x, y }) => ({ x, y: y + 13 }));
+
+    expect(validateStroke(drawn, reference)).toBe(true);
+    expect(validateStroke(drawn, reference, 'strict')).toBe(false);
+  });
+
   it('rejects a centered stroke that is much too short', () => {
     const drawn = [{ x: 36, y: 33 }, { x: 69, y: 30 }];
 

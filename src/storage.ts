@@ -1,11 +1,12 @@
 import { completedLessonIds } from './lessons'
 import { maxReviewLevel, reviewTypes, type Card } from './srs'
+import { defaultStrokeTolerance, isStrokeTolerance, type StrokeTolerance } from './strokes'
 
 export const storageKey = 'kana-trail'
 
 export type State = {
   version: 1
-  settings: { showRomaji: boolean; showFurigana: boolean; audioRate: 0.85 | 1 }
+  settings: { showRomaji: boolean; showFurigana: boolean; audioRate: 0.85 | 1; strokeTolerance: StrokeTolerance }
   progress: { completedLessons: string[]; completedChapters: string[]; learnedKana: string[]; pendingRecall: string | null }
   reviews: Record<string, Card>
 }
@@ -13,7 +14,7 @@ export type State = {
 export function resetState(): State {
   return {
     version: 1,
-    settings: { showRomaji: true, showFurigana: true, audioRate: 0.85 },
+    settings: { showRomaji: true, showFurigana: true, audioRate: 0.85, strokeTolerance: defaultStrokeTolerance },
     progress: { completedLessons: [], completedChapters: [], learnedKana: [], pendingRecall: null },
     reviews: {},
   }
@@ -45,6 +46,7 @@ function parseState(json: string): State {
       !record(value.reviews) || typeof value.settings.showRomaji !== 'boolean' ||
       typeof value.settings.showFurigana !== 'boolean' ||
       (value.settings.audioRate !== 0.85 && value.settings.audioRate !== 1) ||
+      (value.settings.strokeTolerance !== undefined && !isStrokeTolerance(value.settings.strokeTolerance)) ||
       !stringList(value.progress.completedLessons) || !stringList(value.progress.completedChapters) || !stringList(value.progress.learnedKana) ||
       (value.progress.pendingRecall !== null && typeof value.progress.pendingRecall !== 'string') ||
       !Object.entries(value.reviews).every(([id, card]) => validCard(id, card))) {
@@ -55,7 +57,11 @@ function parseState(json: string): State {
       earned.some((id) => !(value.progress as State['progress']).completedLessons.includes(id))) {
     throw new Error('Invalid Kana Trail backup')
   }
-  return value as State
+  const state = value as State
+  return {
+    ...state,
+    settings: { ...state.settings, strokeTolerance: state.settings.strokeTolerance ?? defaultStrokeTolerance },
+  }
 }
 
 export function loadState(fallback = resetState()): State {

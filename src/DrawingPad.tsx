@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { Character } from './kana';
-import { sampleCount, validateStroke, type Point } from './strokes';
+import { defaultStrokeTolerance, sampleCount, validateStroke, type Point } from './strokes';
+
+export const StrokeToleranceContext = createContext(defaultStrokeTolerance);
 
 type DrawingPadProps = {
   character: Character;
@@ -28,6 +30,7 @@ export default function DrawingPad(props: DrawingPadProps) {
 }
 
 function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
+  const tolerance = useContext(StrokeToleranceContext);
   const [accepted, setAccepted] = useState<(Point[] | null)[]>([]);
   const [current, setCurrent] = useState<Point[]>([]);
   const [rejected, setRejected] = useState<Point[]>([]);
@@ -102,7 +105,7 @@ function StrokeAttempt({ character, mode, onComplete }: DrawingPadProps) {
     if (endpoint) points.push(endpoint);
     cancelStroke(event);
     const reference = expectedPath.current;
-    if (reference && validateStroke(points, samplePath(reference))) {
+    if (reference && validateStroke(points, samplePath(reference), tolerance)) {
       acceptStroke(points);
       return;
     }

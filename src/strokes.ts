@@ -1,5 +1,16 @@
 export type Point = { x: number; y: number };
 
+const toleranceLimits = {
+  forgiving: { mean: 14, endpoint: 20 },
+  strict: { mean: 12, endpoint: 18 },
+} as const;
+export type StrokeTolerance = keyof typeof toleranceLimits;
+export const defaultStrokeTolerance: StrokeTolerance = 'forgiving';
+
+export function isStrokeTolerance(value: unknown): value is StrokeTolerance {
+  return typeof value === 'string' && Object.hasOwn(toleranceLimits, value);
+}
+
 export const sampleCount = 32;
 
 function distance(first: Point, second: Point): number {
@@ -44,7 +55,11 @@ export function resample(points: readonly Point[], count = sampleCount): Point[]
   return result;
 }
 
-export function validateStroke(drawn: readonly Point[], reference: readonly Point[]): boolean {
+export function validateStroke(
+  drawn: readonly Point[],
+  reference: readonly Point[],
+  tolerance: StrokeTolerance = defaultStrokeTolerance,
+): boolean {
   const drawnLength = pathLength(drawn);
   const referenceLength = pathLength(reference);
   if (drawnLength < 2 || referenceLength < 2) return false;
@@ -63,6 +78,7 @@ export function validateStroke(drawn: readonly Point[], reference: readonly Poin
     (total, point, index) => total + distance(point, expectedSamples[index]), 0,
   ) / sampleCount;
 
-  return meanError <= 12 && startError <= 18 && endError <= 18
+  const { mean, endpoint } = toleranceLimits[tolerance];
+  return meanError <= mean && startError <= endpoint && endError <= endpoint
     && startError + endError < reversedError;
 }
