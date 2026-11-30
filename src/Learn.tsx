@@ -9,7 +9,10 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
   const [selectedId, setSelectedId] = useState('')
   const completed = progress.completedLessons.length
   const next = lessons.find((lesson) => !progress.completedLessons.includes(lesson.id))
-  const lesson = lessons.find((item) => item.id === selectedId) ?? next
+  const pendingLesson = progress.pendingRecall
+    ? lessons.find((item) => item.items.some((kana) => kana.id === progress.pendingRecall))
+    : undefined
+  const lesson = lessons.find((item) => item.id === selectedId) ?? pendingLesson ?? next
   const character = lesson?.items.find((item) => !progress.learnedKana.includes(item.id))
 
   const recall = character?.id === progress.pendingRecall
@@ -26,15 +29,16 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
         <span className="muted">{progress.learnedKana.length} of {characters.length} kana</span>
       </div>
       <progress max={lessons.length} value={completed} aria-label="Kana course progress" />
-      {lesson && <label className="field">Lesson
-        <select value={lesson.id} onChange={(event) => { setSelectedId(event.target.value) }}>
-          {lessons.map((item, index) => <option key={item.id} value={item.id}
-            disabled={index > completed}>{index + 1}. {item.script} · {item.title}
-            {progress.completedLessons.includes(item.id) ? ' ✓' : ''}</option>)}
+      <label className="field">Lesson
+        <select value={lesson?.id ?? ''} onChange={(event) => setSelectedId(event.target.value)}>
+          {!lesson && <option value="" disabled>Choose a lesson</option>}
+          {lessons.map((item, index) => <option key={item.id} value={item.id}>
+            {index + 1}. {item.script} · {item.title}{progress.completedLessons.includes(item.id) ? ' ✓' : ''}
+          </option>)}
         </select>
-      </label>}
+      </label>
     </section>
-    {character && <KanaExercise
+    {lesson && character && <KanaExercise
       character={character}
       mode={recall ? 'recall' : 'learn'}
       onComplete={() => {
@@ -42,14 +46,14 @@ export function Learn({ progress, onTrace, onLearn }: { progress: State['progres
           onTrace(character.id)
           return
         }
+        if (lesson.id !== next?.id) setSelectedId(lesson.id)
         onLearn(character.id)
-        setSelectedId('')
       }}
     />}
     {lesson && !character && <section className="panel stack">
       <h2>Lesson complete</h2>
       <p className="japanese" lang="ja">{lesson.items.map((item) => item.character).join(' ')}</p>
-      {next && <button onClick={() => setSelectedId('')}>Continue to the next lesson</button>}
+      {next && <button onClick={() => setSelectedId(next.id)}>Continue with the recommended lesson</button>}
     </section>}
     {!lesson && <section className="panel"><h2>You’ve finished the basic kana course.</h2><p>Use Write to practice any kana or Review to revisit what you’ve learned.</p></section>}
     {progress.learnedKana.includes('hiragana-a') && progress.learnedKana.includes('hiragana-o') &&
