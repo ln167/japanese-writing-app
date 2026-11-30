@@ -2,7 +2,7 @@
 
 ## Resume
 
-The current work adds 77 handwriting prompts under Write. The Learn dropdown fix has shipped and passed hosted checks. Desktop and emulated mobile checks passed for the word exercises. Publish the feature and verify the live site.
+Write now includes 77 two- and three-kana prompts covering all 92 basic kana. All 20 lessons are selectable in Learn. Both changes passed hosted Chrome checks, including emulated mobile touch for word practice.
 
 The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted build passed Chrome checks for the learner flow, progress backup, offline reopen, and installability. Touch and pen checks used emulation. Physical mobile installation remains unverified.
 
@@ -22,10 +22,6 @@ The MVP is live at https://ln167.github.io/japanese-writing-app/. The hosted bui
 - [x] Publish to GitHub Pages and verify the hosted build.
 ## Word handwriting practice
 
-### Resume
-
-The Learn dropdown fix is committed. The word bank and drawing flow passed local checks. Publish and verify them on GitHub Pages.
-
 ### Rulings
 
 - Use the 46 basic kana per script from the existing stroke dataset.
@@ -36,4 +32,4 @@ The Learn dropdown fix is committed. The word bank and drawing flow passed local
 
 - [x] Add two- and three-kana terms that cover each script.
 - [x] Add word exercises to Write and verify practice on desktop and mobile layouts.
-- [ ] Publish and verify word practice and the Learn dropdown on GitHub Pages.
+- [x] Publish and verify word practice and the Learn dropdown on GitHub Pages.
